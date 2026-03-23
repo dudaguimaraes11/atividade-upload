@@ -1,6 +1,6 @@
 import prisma from '../utils/prismaClient.js';
 
-export default class AlunosModel {
+export default class AlunoModel {
     constructor({ id = null, nome, escola = true, turma = null, foto = null } = {}) {
         this.id = id;
         this.nome = nome;
@@ -45,6 +45,6 @@ export default class AlunosModel {
     static async buscarPorId(id) {
         const data = await prisma.alunos.findUnique({ where: { id } });
         if (!data) return null;
-        return new AlunosModel(data);
+        return new AlunoModel(data);
     }
 }

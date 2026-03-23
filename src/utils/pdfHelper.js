@@ -9,7 +9,7 @@ export async function gerarPdfAluno(aluno) {
         fotoHtml = `<img src="data:image/jpeg;base64, ${base64}" width="120" />`;
     }
 
-    const html =
+    const html = `
         <html>
             <body>
                 <h1>Relatório do Aluno</h1>
@@ -17,7 +17,8 @@ export async function gerarPdfAluno(aluno) {
                 <p>Escola: ${aluno.escola || '-'} </p>
                 <p>Turma: ${aluno.turma || '-'} </p>
             </body>
-        </html>;
+        </html>
+        `;
 
 
     return htmlPdf.generatePdf({ content: html }, { format: 'A4' });
@@ -52,5 +53,4 @@ export async function gerarPdfTodos(alunos) {
 `;
 
     return htmlPdf.generatePdf({ content: html }, { format: 'A4' });
-    
 }

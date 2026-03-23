@@ -1,6 +1,6 @@
-import fs from 'fs/promisses';
-import AlunoModel from '../models/AlunosModel.js';
-import { processarFoto, removerFoto } from '../utils/fotoHelper';
+import fs from 'fs/promises';
+import AlunoModel from '../models/AlunoModel.js';
+import { processarFoto, removerFoto } from '../utils/fotoHelper.js';
 
 export const verFoto = async (req, res) => {
     try {
@@ -10,7 +10,7 @@ export const verFoto = async (req, res) => {
             return res.status(400).json({ error: 'O ID enviado não é um número válido.' });
         }
 
-        const aluno = await AlunosModel.buscarPorId(parseInt(id));
+        const aluno = await AlunoModel.buscarPorId(parseInt(id));
 
         if (!aluno) {
             return res.status(404).json({ error: 'Registro de aluno não encontrado.' });

@@ -1,4 +1,4 @@
-import AlunosModel from '../models/AlunosModel.js';
+import AlunoModel from '../models/AlunoModel.js';
 
 export const criar = async (req, res) => {
     try {
@@ -10,7 +10,7 @@ export const criar = async (req, res) => {
 
         if (!nome) return res.status(400).json({ error: 'O campo "nome" é obrigatório!' });
 
-        const alunos = new AlunosModel({ nome, escola, turma, foto });
+        const alunos = new AlunoModel({ nome, escola, turma, foto });
         const data = await alunos.criar();
 
         res.status(201).json({ message: 'Registro criado com sucesso!', data });
@@ -23,7 +23,7 @@ export const criar = async (req, res) => {
 
 export const buscarTodos = async (req, res) => {
     try {
-        const registros = await AlunosModel.buscarTodos(req.query);
+        const registros = await AlunoModel.buscarTodos(req.query);
 
         if (!registros || registros.length === 0) {
             return res.status(200).json({ message: 'Nenhum registro encontrado.' });
@@ -45,7 +45,7 @@ export const buscarPorId = async (req, res) => {
             return res.status(400).json({ error: 'O ID enviado não é um número válido.' });
         }
 
-        const aluno = await AlunosModel.buscarPorId(parseInt(id));
+        const aluno = await AlunoModel.buscarPorId(parseInt(id));
 
         if (!aluno) {
             return res.status(404).json({ error: 'Registro não encontrado.' });
@@ -68,7 +68,7 @@ export const atualizar = async (req, res) => {
             return res.status(400).json({ error: 'Corpo da requisição vazio. Envie os dados!' });
         }
 
-        const alunos = await AlunosModel.buscarPorId(parseInt(id));
+        const alunos = await AlunoModel.buscarPorId(parseInt(id));
 
         if (!alunos) {
             return res.status(404).json({ error: 'Registro não encontrado para atualizar.' });
@@ -94,7 +94,7 @@ export const deletar = async (req, res) => {
 
         if (isNaN(id)) return res.status(400).json({ error: 'ID inválido.' });
 
-        const aluno = await AlunosModel.buscarPorId(parseInt(id));
+        const aluno = await AlunoModel.buscarPorId(parseInt(id));
 
         if (!aluno) {
             return res.status(404).json({ error: 'Registro não encontrado para deletar.' });
